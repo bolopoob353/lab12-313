@@ -148,4 +148,16 @@ class GumballMachineTest {
         assertEquals(IDLE, m.getState());
         assertEquals(3, m.getGumballs());
     }
+    
+        // ---------- Регресс (Хэсэг C-ийн сөрөг жишээ) ----------
+
+    @Test void regression_insertCoin_turnCrank_fromOne_clearsCoin() {
+        // checker: initial=1, [insertCoin, turnCrank] violates I3
+        GumballMachine m = new GumballMachine(1);
+        m.insertCoin();
+        m.turnCrank();
+        assertEquals(SOLD_OUT, m.getState());
+        assertEquals(0, m.getGumballs());
+        assertFalse(m.hasCoin());
+    }
 }
