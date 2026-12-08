@@ -40,7 +40,7 @@ stateDiagram-v2
 ```
 
 ## Алхам 2: Хэсэг В
-|| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
+| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
 |---|---|---|---|---|---|
 | 0a | [*] | new GumballMachine(n) | n > 0 | IDLE | `init_positive_toIdle` |
 | 0b | [*] | new GumballMachine(n) | n == 0 | SOLD_OUT | `init_zero_toSoldOut` |
@@ -67,3 +67,12 @@ assert барьсан: сүүлчийн бохийг гаргаад SOLD_OUT б�
 `true` хэвээр байсан (expected false, but was true).
 
 
+## Хэсэг C: Bounded model checker
+
+`ExplorerTest.java` нь 4 event (insertCoin, ejectCoin, turnCrank, refill(2)),
+эхний бохь {0, 1, 3}, гүн 0..5 хүртэлх бүх дарааллыг шалгана.
+
+`results/checker-bug.txt`:
+- Шалгасан дараалал: 4095
+- Зөрчилтэй дараалал: 196
+- Хамгийн богино сөрөг жишээ: initial=1, [insertCoin, turnCrank], I3 зөрчигдсөн
